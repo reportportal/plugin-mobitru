@@ -30,7 +30,7 @@ npm run start # Serve built files from http://localhost:9090
 2. **Point ReportPortal UI to your local plugin** (RP v24.1+):
    ```javascript
    // In browser console on http://localhost:3000
-   window.RP.overrideExtension('mobitru', 'http://localhost:9090');
+   window.RP.overrideExtension('plugin-other-mobitru', 'http://localhost:9090');
    ```
    This tells `service-ui` to load `remoteEntity.js` and other plugin assets from `:9090` instead of the backend API.
 
@@ -50,9 +50,9 @@ npm run start # Serve built files from http://localhost:9090
      },
      // Add plugin dev proxy:
      {
-       context: ['/api/v1/plugin/public/mobitru/file/'],
-       target: 'http://localhost:9090',
-       pathRewrite: { '^/api/v1/plugin/public/mobitru/file/': '/' },
+       context: ['/api/v1/plugin/public/plugin-other-mobitru/file/'],
+      target: 'http://localhost:9090',
+      pathRewrite: { '^/api/v1/plugin/public/plugin-other-mobitru/file/': '/' },
        changeOrigin: true,
      },
    ],
@@ -65,7 +65,7 @@ npm run start # Serve built files from http://localhost:9090
 - `webpack.config.js` → `CopyPlugin` copies files (e.g., `plyr.svg`, `metadata.json`) to `build/public/`.
 - At runtime, plugin code uses `URLS.pluginPublicFile(pluginName, fileName)` from `extensionProps` to build URLs:
   - **Dev** (with `window.RP.overrideExtension`): `http://localhost:9090/plyr.svg`
-  - **Prod**: `../api/v1/plugin/public/mobitru/file/plyr.svg`
+  - **Prod**: `../api/v1/plugin/public/plugin-other-mobitru/file/plyr.svg`
 
 Example: the video player's Plyr icon sprite (`plyr.svg`) is loaded this way in `remoteDeviceTab.tsx`.
 
