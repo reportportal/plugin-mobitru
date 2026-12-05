@@ -23,6 +23,7 @@ import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.BIL
 import com.epam.reportportal.base.infrastructure.persistence.commons.Predicates;
 import com.epam.reportportal.base.infrastructure.persistence.entity.integration.IntegrationParams;
 import com.epam.reportportal.base.infrastructure.rules.exception.ErrorType;
+import java.net.URI;
 import java.util.Map;
 
 /**
@@ -43,5 +44,18 @@ public class ValidationUtils {
 
     expect(params.get(BILLING_UNIT.getName()), Predicates.notNull()).verify(
         ErrorType.UNABLE_INTERACT_WITH_INTEGRATION, BILLING_UNIT + IS_NOT_SPECIFIED);
+  }
+
+  /**
+   * @return {@code true} if the value is an absolute http or https URL with a host
+   */
+  public static boolean isHttpUrl(String value) {
+    try {
+      URI uri = URI.create(value.trim());
+      return uri.getHost() != null
+          && ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()));
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
   }
 }

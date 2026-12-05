@@ -32,6 +32,7 @@ import com.epam.reportportal.mobitru.client.MobitruRecordingClient;
 import com.epam.reportportal.mobitru.client.RestClientBuilder;
 import com.epam.reportportal.mobitru.command.GetDevicesCommand;
 import com.epam.reportportal.mobitru.command.LoadExternalAttachmentCommand;
+import com.epam.reportportal.mobitru.command.StartManualSessionCommand;
 import com.epam.reportportal.mobitru.command.TestConnectionCommand;
 import com.google.common.collect.ImmutableMap;
 import java.util.ArrayList;
@@ -125,6 +126,9 @@ public class MobitruExtension implements ReportPortalExtensionPoint {
                 organizationUserRepository, organizationRepository, projectUserRepository))
         .put("getDevices", new GetDevicesCommand(restClientSupplier.get(), projectRepository,
             organizationUserRepository, organizationRepository, projectUserRepository))
+        .put(StartManualSessionCommand.COMMAND_NAME,
+            new StartManualSessionCommand(restClientSupplier.get(), projectRepository,
+                organizationUserRepository, organizationRepository, projectUserRepository))
         .put(LoadExternalAttachmentCommand.COMMAND_NAME,
             new LoadExternalAttachmentCommand(recordingClientSupplier.get(), logRepository,
                 launchRepository, attachmentBinaryDataService, projectRepository,

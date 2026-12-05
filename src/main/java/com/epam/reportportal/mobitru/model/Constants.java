@@ -32,6 +32,7 @@ public class Constants {
   // com.epam.reportportal.mobitru.utils.MobitruUrlBuilder
   public static final String TEST_CONNECTION = "/automation/api/device/ios";
   public static final String GET_DEVICES = "/automation/api/device/%s";
+  public static final String TAKE_DEVICE = "/automation/api/device/%s";
   public static final String GET_MOBILE_RECORDING = "/automation/api/recording/%s";
   public static final String GET_PLAYWRIGHT_RECORDING = "/recordings/%s";
   public static final String GET_SELENIUM_RECORDING = "/recordings/%s";
