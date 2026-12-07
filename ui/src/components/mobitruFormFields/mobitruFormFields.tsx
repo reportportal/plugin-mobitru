@@ -113,6 +113,11 @@ export const MobitruFormFields = ({
           <FieldText disabled={disabled} defaultWidth={false} />
         </FieldErrorHint>
       </FieldElement>
+      <FieldElement name="baseUrl" label={formatMessage(messages.baseUrl)}>
+        <FieldErrorHint provideHint={false}>
+          <FieldText disabled={disabled} defaultWidth={false} />
+        </FieldErrorHint>
+      </FieldElement>
     </div>
   );
 };

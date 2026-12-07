@@ -41,6 +41,7 @@ export const MobitruSettings = ({
     { value: params.apiKey ? API_KEY_MASK : '', message: formatMessage(messages.apiKey) },
     { value: params.billingUnit ?? '', message: formatMessage(messages.billingUnit) },
     { value: params.workspaceId ?? '', message: formatMessage(messages.workspaceId) },
+    { value: params.baseUrl ?? '', message: formatMessage(messages.baseUrl) },
   ];
 
   const editAuthClickHandler = (testConnection: () => void) => {

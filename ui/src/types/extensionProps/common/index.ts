@@ -48,6 +48,7 @@ export interface MobitruIntegrationParameters {
   apiKey?: string;
   billingUnit?: string;
   workspaceId?: string;
+  baseUrl?: string;
 }
 
 export interface IntegrationSettingsInterface {

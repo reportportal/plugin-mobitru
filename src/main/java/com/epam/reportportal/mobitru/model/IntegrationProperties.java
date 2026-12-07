@@ -16,7 +16,9 @@
 
 package com.epam.reportportal.mobitru.model;
 
+import static com.epam.reportportal.mobitru.model.Constants.MOBITRU_BASE_URL;
 import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.API_KEY;
+import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.BASE_URL;
 import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.BILLING_UNIT;
 import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.WORKSPACE_ID;
 
@@ -33,14 +35,34 @@ public class IntegrationProperties {
   private final String apiKey;
   private final String billingUnit;
   private final String workspaceId;
+  private final String baseUrl;
 
   public IntegrationProperties(Map<String, Object> params) {
     this.apiKey = (String) params.get(API_KEY.getName());
     this.billingUnit = (String) params.get(BILLING_UNIT.getName());
     this.workspaceId = (String) params.get(WORKSPACE_ID.getName());
+    this.baseUrl = params.get(BASE_URL.getName()) instanceof String value ? value : null;
   }
 
   public boolean hasWorkspaceId() {
     return workspaceId != null && !workspaceId.isBlank();
+  }
+
+  public boolean hasBaseUrl() {
+    return baseUrl != null && !baseUrl.isBlank();
+  }
+
+  /**
+   * Mobitru host to talk to: the configured {@code baseUrl} without a trailing slash, or the default production host.
+   */
+  public String resolveBaseUrl() {
+    return resolveBaseUrl(MOBITRU_BASE_URL);
+  }
+
+  /**
+   * Same as {@link #resolveBaseUrl()}, but with a custom host to use when {@code baseUrl} is not configured.
+   */
+  public String resolveBaseUrl(String defaultBaseUrl) {
+    return hasBaseUrl() ? baseUrl.trim().replaceAll("/+$", "") : defaultBaseUrl;
   }
 }

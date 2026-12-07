@@ -112,7 +112,8 @@ public class StartManualSessionCommand extends AbstractExtensionCommand<Map<Stri
 
     IntegrationProperties properties = new IntegrationProperties(
         integration.getParams().getParams());
-    String url = MobitruUrlBuilder.buildAutomationApiUrl(baseUrl, properties, TAKE_DEVICE, serial)
+    String host = properties.resolveBaseUrl(baseUrl);
+    String url = MobitruUrlBuilder.buildAutomationApiUrl(host, properties, TAKE_DEVICE, serial)
         + "?duration=" + duration + (withAudio ? "&withAudio=true" : "");
 
     try {
@@ -127,7 +128,7 @@ public class StartManualSessionCommand extends AbstractExtensionCommand<Map<Stri
           });
 
       Map<String, Object> result = new LinkedHashMap<>();
-      result.put("sessionUrl", baseUrl + "/#!/control/" + serial);
+      result.put("sessionUrl", host + "/#!/control/" + serial);
       result.put("capabilities", capabilities == null ? Map.of() : capabilities);
       return result;
     } catch (HttpStatusCodeException e) {
