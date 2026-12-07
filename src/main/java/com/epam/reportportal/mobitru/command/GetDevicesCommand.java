@@ -18,7 +18,6 @@ package com.epam.reportportal.mobitru.command;
 
 import static com.epam.reportportal.base.infrastructure.rules.commons.validation.BusinessRule.expect;
 import static com.epam.reportportal.mobitru.model.Constants.GET_DEVICES;
-import static com.epam.reportportal.mobitru.model.Constants.MOBITRU_BASE_URL;
 import static com.epam.reportportal.mobitru.model.Constants.PLATFORM;
 
 import com.epam.reportportal.api.model.PluginCommandRQ;
@@ -75,7 +74,7 @@ public class GetDevicesCommand extends AbstractExtensionCommand<List<DeviceInfo>
     RestClient http = restClient.getRestClient();
 
     try {
-      String devicesUrl = MobitruUrlBuilder.buildAutomationApiUrl(MOBITRU_BASE_URL, sp, GET_DEVICES,
+      String devicesUrl = MobitruUrlBuilder.buildAutomationApiUrl(sp.resolveBaseUrl(), sp, GET_DEVICES,
           platform);
 
       ResponseEntity<List<DeviceInfo>> response = http.get()

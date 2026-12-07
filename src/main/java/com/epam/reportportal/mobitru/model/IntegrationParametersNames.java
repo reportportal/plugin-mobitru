@@ -25,7 +25,8 @@ public enum IntegrationParametersNames {
 
   API_KEY("apiKey"),
   BILLING_UNIT("billingUnit"),
-  WORKSPACE_ID("workspaceId");
+  WORKSPACE_ID("workspaceId"),
+  BASE_URL("baseUrl");
 
   private final String name;
 

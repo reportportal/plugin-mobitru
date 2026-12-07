@@ -18,11 +18,13 @@ package com.epam.reportportal.mobitru.utils;
 
 import static com.epam.reportportal.base.infrastructure.rules.commons.validation.BusinessRule.expect;
 import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.API_KEY;
+import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.BASE_URL;
 import static com.epam.reportportal.mobitru.model.IntegrationParametersNames.BILLING_UNIT;
 
 import com.epam.reportportal.base.infrastructure.persistence.commons.Predicates;
 import com.epam.reportportal.base.infrastructure.persistence.entity.integration.IntegrationParams;
 import com.epam.reportportal.base.infrastructure.rules.exception.ErrorType;
+import com.epam.reportportal.base.infrastructure.rules.exception.ReportPortalException;
 import java.net.URI;
 import java.util.Map;
 
@@ -44,6 +46,28 @@ public class ValidationUtils {
 
     expect(params.get(BILLING_UNIT.getName()), Predicates.notNull()).verify(
         ErrorType.UNABLE_INTERACT_WITH_INTEGRATION, BILLING_UNIT + IS_NOT_SPECIFIED);
+
+    Object baseUrl = params.get(BASE_URL.getName());
+    if (baseUrl != null && !(baseUrl instanceof String)) {
+      throw new ReportPortalException(ErrorType.UNABLE_INTERACT_WITH_INTEGRATION,
+          BASE_URL.getName() + " must be a string.");
+    }
+    if (baseUrl instanceof String value && !value.isBlank() && !isValidBaseUrl(value)) {
+      throw new ReportPortalException(ErrorType.UNABLE_INTERACT_WITH_INTEGRATION,
+          BASE_URL.getName() + " must be an http(s) URL without credentials, query or fragment.");
+    }
+  }
+
+  /**
+   * @return {@code true} if the value is an http(s) URL that can be used as a prefix for API calls: it has no user
+   *     info, query or fragment
+   */
+  public static boolean isValidBaseUrl(String value) {
+    if (!isHttpUrl(value)) {
+      return false;
+    }
+    URI uri = URI.create(value.trim());
+    return uri.getRawUserInfo() == null && uri.getRawQuery() == null && uri.getRawFragment() == null;
   }
 
   /**

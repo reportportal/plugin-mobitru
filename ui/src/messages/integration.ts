@@ -13,4 +13,8 @@ export const messages = defineMessages({
     id: 'Mobitru.Integration.workspaceId',
     defaultMessage: 'Workspace ID',
   },
+  baseUrl: {
+    id: 'Mobitru.Integration.baseUrl',
+    defaultMessage: 'Mobitru URL (optional, default https://app.mobitru.com)',
+  },
 });

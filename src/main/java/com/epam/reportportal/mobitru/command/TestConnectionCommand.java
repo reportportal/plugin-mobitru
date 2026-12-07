@@ -16,7 +16,6 @@
 
 package com.epam.reportportal.mobitru.command;
 
-import static com.epam.reportportal.mobitru.model.Constants.MOBITRU_BASE_URL;
 import static com.epam.reportportal.mobitru.model.Constants.TEST_CONNECTION;
 
 import com.epam.reportportal.api.model.PluginCommandRQ;
@@ -61,7 +60,7 @@ public class TestConnectionCommand extends AbstractExtensionCommand<Boolean> {
     RestClient http = restClient.getRestClient();
 
     try {
-      String assetsUrl = MobitruUrlBuilder.buildAutomationApiUrl(MOBITRU_BASE_URL, sp,
+      String assetsUrl = MobitruUrlBuilder.buildAutomationApiUrl(sp.resolveBaseUrl(), sp,
           TEST_CONNECTION);
       ResponseEntity<Void> response = http.get()
           .uri(assetsUrl)

@@ -161,6 +161,25 @@ class StartManualSessionCommandTest {
   }
 
   @Test
+  void integrationBaseUrlOverridesTheDefaultHost() throws Exception {
+    HttpServer server = server(200, "{}");
+    try {
+      Integration integration = integration(server, null);
+      integration.getParams().getParams().put("baseUrl", baseUrl(server) + "/");
+      StartManualSessionCommand command = new StartManualSessionCommand(
+          new RestClientBuilder(ENCRYPTOR), "http://unreachable.invalid", null, null, null, null);
+
+      Map<String, Object> result = command.executeCommand(integration,
+          request(Map.of("serial", "SER1", "rpContext", context())));
+
+      assertEquals(1, requestCount.get());
+      assertEquals(baseUrl(server) + "/#!/control/SER1", result.get("sessionUrl"));
+    } finally {
+      server.stop(0);
+    }
+  }
+
+  @Test
   void mobitruErrorBecomesIntegrationErrorWithoutLeakingSignedUrl() throws Exception {
     HttpServer server = server(422, "{\"error\":\"no device\"}");
     try {

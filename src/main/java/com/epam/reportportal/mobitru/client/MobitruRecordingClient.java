@@ -127,7 +127,8 @@ public class MobitruRecordingClient {
       return browserRecordingsBaseUrl + resolveBrowserHubPath(attachmentExternalId,
           attachmentAttributeKey);
     }
-    return MobitruUrlBuilder.buildAutomationApiUrl(mobileRecordingsBaseUrl, properties,
+    return MobitruUrlBuilder.buildAutomationApiUrl(
+        properties.resolveBaseUrl(mobileRecordingsBaseUrl), properties,
         GET_MOBILE_RECORDING, attachmentExternalId);
   }
 
